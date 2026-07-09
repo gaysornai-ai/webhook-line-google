@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: webhook-line-google
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LINE_CHANNEL_ID
+        sync: false
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: LINE_DISABLE_SIGNATURE_VERIFY
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: GSHEETS_CLIENT_ID
+        sync: false
+      - key: GSHEETS_CLIENT_SECRET
+        sync: false
+      - key: GSHEETS_REFRESH_TOKEN
+        sync: false
+      - key: INVENTORY_SPREADSHEET_ID
+        sync: false
+      - key: INVENTORY_SHEET_NAME
+        value: "Master-Update"
+      - key: LOG_SPREADSHEET_ID
+        value: "1lQEysK2NzRIHHsu2S8NOc74U2Upkueyw2cUj2y02jAw"
+      - key: LOG_SHEET_NAME
+        value: "ChatHistory"
